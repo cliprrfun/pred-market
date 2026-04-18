@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #07060F;
+  color: #EDEAFF;
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0918;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #43F5C3 0%, #A855F7 100%);
+  border-radius: 999px;
+  border: 2px solid #0B0918;
+}
+
+/* Solana wallet-adapter button override to match our theme */
+.wallet-adapter-button-trigger {
+  background: linear-gradient(135deg, #43F5C3 0%, #A855F7 100%) !important;
+  color: #0B0918 !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  height: 42px !important;
+  padding: 0 20px !important;
+  font-size: 14px !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: 0 0 30px -8px rgba(168, 85, 247, 0.6) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.wallet-adapter-button-trigger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 40px -6px rgba(168, 85, 247, 0.8) !important;
+}
+.wallet-adapter-button:not([disabled]):hover {
+  background: linear-gradient(135deg, #43F5C3 0%, #A855F7 100%) !important;
+}
+.wallet-adapter-modal-wrapper {
+  background: #120F24 !important;
+  font-family: 'Manrope', sans-serif !important;
+}
+.wallet-adapter-modal-button-close {
+  background: #1A1633 !important;
+}
+.wallet-adapter-modal-title {
+  color: #EDEAFF !important;
+  font-family: 'Syne', sans-serif !important;
+}
+
+/* Grain texture */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Soft gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #6FF4D1 0%, #B879FF 55%, #A855F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass panel */
+.glass {
+  background: rgba(18, 15, 36, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(168, 85, 247, 0.18);
+}
+
+.glass-hover:hover {
+  border-color: rgba(67, 245, 195, 0.35);
+  background: rgba(26, 22, 51, 0.7);
+}
+
+/* Dot grid background */
+.dot-grid {
+  background-image: radial-gradient(rgba(184, 121, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Marquee wrapper */
+.marquee-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Glow button */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #43F5C3, #A855F7);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  z-index: -1;
+}
+
+/* Hide scrollbar on mobile nav */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
